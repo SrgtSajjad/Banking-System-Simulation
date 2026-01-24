@@ -40,7 +40,7 @@ banking_project/
 
 ```bash
 cd banking_project
-python3 demo.py
+python demo.py
 ```
 
 **Expected Output:**
@@ -55,7 +55,7 @@ Final total money: $10000
 ### 2️⃣ Run the Tests
 
 ```bash
-python3 test_project.py
+python test_project.py
 ```
 
 **Expected Output:**
