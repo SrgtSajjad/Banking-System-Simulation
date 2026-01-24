@@ -1,51 +1,42 @@
-# Thread Synchronization and Banking System Report
+# 🏦 Thread-Safe Banking System Simulation
 
-**Author:** Mohammd Sajjad Zanganeh
---- 
+**Author:** Mohammad Sajjad Zanganeh
 
-### Language & Requirements
-
-* Python **3.8+**
-* No external libraries needed (only the built-in `threading` and `time` modules)
+A **multi-threaded banking system simulation** demonstrating **custom-built synchronization primitives** in Python.
+Supports **safe concurrent deposits and withdrawals** while preventing **race conditions** and **deadlocks**.
 
 ---
 
-## Overview
+## 🚀 Features
 
-This project demonstrates **multi-threaded synchronization** using custom-built primitives:
-
-* A **Counting Semaphore**
-* A **Reentrant Mutex**
-
-These primitives are used to implement a **thread-safe banking system** that supports concurrent deposits and withdrawals without race conditions.
+* ✅ Custom **Counting Semaphore**
+* ✅ Custom **Reentrant Mutex** with ownership tracking and reentrancy
+* ✅ Thread-safe **Banking System**
+* ✅ Deadlock prevention via **consistent lock ordering**
+* ✅ Comprehensive **unit tests** ensuring correctness
+* ✅ Clean, modular Python code
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```
 banking_project/
-├── semaphore.py         # CountingSemaphore implementation
-├── mutex.py             # ReentrantMutex implementation
-├── banking.py           # BankAccount and BankingSystem classes
-├── threads.py           # ATMThread class (no auditor)
-├── test_project.py      # All test cases
-├── demo.py              # Demonstration script
-├── README.md            # Setup and usage instructions
-└── report.md            # Project analysis and explanations
+├── semaphore.py       # CountingSemaphore implementation
+├── mutex.py           # ReentrantMutex implementation
+├── banking.py         # BankAccount and BankingSystem classes
+├── threads.py         # ATMThread class
+├── test_project.py    # Full test suite
+├── demo.py            # Demonstration script
+├── README.md          # This file
+└── report.md          # Detailed project report
 ```
 
 ---
 
-## How to Run
+## ⚡ Quick Start
 
-### 1. Clone or copy the project
-
-Put all files inside a folder named `banking_project/`.
-
-### 2. Run the demo
-
-The demo runs a small simulation with multiple ATM threads operating on the same bank.
+### 1️⃣ Run the Demo
 
 ```bash
 cd banking_project
@@ -61,13 +52,7 @@ Demo complete!
 Final total money: $10000
 ```
 
-The exact order of ATM operations may vary since they run concurrently.
-
----
-
-### 3. Run the tests
-
-To verify your synchronization primitives and banking system:
+### 2️⃣ Run the Tests
 
 ```bash
 python3 test_project.py
@@ -76,85 +61,35 @@ python3 test_project.py
 **Expected Output:**
 
 ```
-Running test_semaphore_basic()
-OK
-Running test_mutex_ownership()
-OK
-Running test_concurrent_deposits()
-OK
-Running test_concurrent_withdrawals()
-OK
-Running test_system_integrity()
-OK
 All tests passed.
 ```
 
 ---
 
-## Key Components
+## 🧩 Key Components
 
-### CountingSemaphore (`semaphore.py`)
-
-Implements a classic counting semaphore using only:
-
-* `threading.Lock`
-* `threading.Condition`
-
-Used to control access to a limited number of resources.
+| Component           | Purpose                                                  |
+| ------------------- | -------------------------------------------------------- |
+| `CountingSemaphore` | Limits access to shared resources concurrently           |
+| `ReentrantMutex`    | Allows the same thread to re-acquire a lock safely       |
+| `BankingSystem`     | Provides thread-safe deposit/withdrawal operations       |
+| `ATMThread`         | Simulates multiple ATMs performing concurrent operations |
 
 ---
 
-### ReentrantMutex (`mutex.py`)
+## 🔑 Implementation Highlights
 
-Custom reentrant mutual exclusion lock with:
-
-* Ownership tracking (`_owner`)
-* Reentrancy count (`_count`)
-* Support for safe waiting (`Condition.wait()` / `notify()`)
-
----
-
-### BankingSystem (`banking.py`)
-
-Implements a simple multi-threaded bank with:
-
-* Thread-safe deposits and withdrawals
-* Per-account locks
-* Consistent total money tracking (no race conditions)
+* **Per-account locking:** Each bank account has its own `ReentrantMutex` for fine-grained concurrency.
+* **Lock order rule:** Acquire locks in ascending account ID order and release in descending order to **prevent deadlocks**.
+* **Atomic balance updates:** Every `balance` modification is protected with a mutex to avoid race conditions.
+* **Deadlock-free auditing:** Total balance calculations lock accounts consistently to avoid circular waits.
 
 ---
 
-### ATMThread (`threads.py`)
+## 💡 Concepts Demonstrated
 
-Simulates ATM machines performing random deposits and withdrawals on shared accounts.
-
-Each ATM runs in its own thread and uses the `BankingSystem` API safely via custom locks.
-
----
-
-## Features
-
-* Custom-built synchronization primitives
-* Thread-safe concurrent banking operations
-* Deadlock-free locking strategy
-* Full test suite verifying correctness
-* Clean, modular Python code
-
----
-
-## Notes
-
-* The **AuditorThread** (optional from original design) was intentionally removed to simplify the system and focus on synchronization correctness.
-* All synchronization is implemented **from scratch**, with no use of Python’s built-in `Semaphore` or `RLock`.
-
----
-
-## Concepts Demonstrated
-
-* Thread synchronization
-* Critical sections
-* Reentrancy
-* Deadlock prevention via lock ordering
-* Race condition debugging
+* Thread synchronization and critical sections
+* Custom semaphore and reentrant mutex implementation
+* Deadlock prevention strategies
 * Safe concurrent resource management
-
+* Race condition identification and resolution
